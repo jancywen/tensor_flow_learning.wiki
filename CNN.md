@@ -54,6 +54,30 @@ Output: 𝑛<sub>H</sub><sup>[𝑙]</sup> * 𝑛<sub>W</sub><sup>[𝑙]</sup> * 
 
 ### 3.全连接层 fully connected
 
+### 4.激活函数
+激活函数的引入为的是增加整个网络的表达能力(即非线性)。否则，若干线性操作层的堆叠仍然只能起到线性映射的作用，无法形成复杂的函数。
+
+1. **sigmoid**
+
+`Sigmoid` 型函数也称 `Logistic` 函数:
+
+![sigmoid01](https://github.com/jancywen/roo/blob/master/ml_algorithm_image/cnn/cnn_sigmoid_1.jpg)
+
+经过 `sigmoid` 型函数作用后，输出响应的值域被压缩到 [0, 1] 之间，而 0 对应了生物神经元的“抑制状态”，1 则恰好对应了“兴奋状态”。不过再深入的观察还能发现在 `sigmoid` 函数两端，对于大于 5 (或小于 −5)的值无论多大(或多小)都会压缩到 1 (或 0 )。如此便带来一个严重问题，即梯度的“**饱和效应**”( `saturation effect` )。对照 `sigmoid` 型函数的梯度图，大于 5 (或小于 −5)部分的梯度接近 0 ，这会导致在误差反向传播过程中导数处于该区域的误差将很难甚至根本无法传递至前层， 进而导致整个网络无法训练。此外，在参数初始化的时候还需特别注意，要避免初始化参数直接将输出值域带入这一区域: 一种可能的情形是当初始化参数过大时，将直接引发梯度饱和效应而无法训练。
+
+![sigmoid02](https://github.com/jancywen/roo/blob/master/ml_algorithm_image/cnn/cnn_sigmoid_2.jpg)
+
+2. **relu**
+
+![relu01](https://github.com/jancywen/roo/blob/master/ml_algorithm_image/cnn/cnn_relu_1.jpg)
+
+relu函数消除了 sigmoid函数的梯度饱和效应，实验表明，relu函数有助于随机梯度下降方法收敛
+
+![relu02](https://github.com/jancywen/roo/blob/master/ml_algorithm_image/cnn/cnn_relu_2.jpg)
+
+### 目标函数
+
+目标函数的作用则用来衡量该预测值与真实样本标记之间的误差。在当下的卷积神经网络中，**交叉熵损失函数**和 **𝓁<sub>2</sub>损失函数**分别是分类问题和回归问题中最为常用的目标函数。
 
 ## 经典网络
 
